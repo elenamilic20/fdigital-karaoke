@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke veče | Rang lista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lights" aria-hidden="true"><i></i><i></i></div>
+  <nav><a href="index.html">Prijava</a><a href="rang.html" class=on>Rang lista</a><a href="organizator.html">Organizatori</a></nav>
+  <main>
+    <header>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>Karaoke veče</h1>
+    </header>
+    <div id="tabovi" class="tabs"></div>
+    <h2 id="naslov" class="center">Rang lista</h2>
+    <p id="cekanje" class="card center">🥁 Rezultati stižu kada se završi prva runda…</p>
+    <div id="podium" class="podium"></div>
+    <ol id="ostali" class="ranks"></ol>
+    <p class="center"><button id="ceo" class="btn ghost">⛶ Ceo ekran (za projektor)</button></p>
+  </main>
+  <script type="module" src="js/rang.js"></script>
+</body>
+</html>

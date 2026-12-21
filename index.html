@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke veče | Prijava</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lights" aria-hidden="true"><i></i><i></i></div>
+  <nav><a href="index.html" class=on>Prijava</a><a href="rang.html">Rang lista</a><a href="organizator.html">Organizatori</a></nav>
+  <main>
+    <header>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>Karaoke veče</h1>
+    </header>
+    <p class="sub">Upišite ime tima i popnite se na scenu!</p>
+    <form id="forma" class="card">
+      <label for="ime">Ime vašeg tima</label>
+      <input id="ime" maxlength="30" placeholder="npr. Falš ali hrabri" autocomplete="off" required>
+      <span class="muted">Izaberite maskotu</span>
+      <div id="emoji" class="emojis"></div>
+      <button class="btn" type="submit">Prijavi tim 🎤</button>
+      <p id="uspeh" class="success" role="status" hidden></p>
+    </form>
+    <section>
+      <h2>Prijavljeni timovi: <span id="broj">0</span></h2>
+      <ul id="timovi" class="chips"></ul>
+    </section>
+  </main>
+  <script type="module" src="js/prijava.js"></script>
+</body>
+</html>

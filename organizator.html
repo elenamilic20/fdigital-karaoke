@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke veče | Organizatori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lights" aria-hidden="true"><i></i><i></i></div>
+  <nav><a href="index.html">Prijava</a><a href="rang.html">Rang lista</a><a href="organizator.html" class=on>Organizatori</a></nav>
+  <main>
+    <header>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>Karaoke veče</h1>
+    </header>
+    <div id="prijavaBox">
+      <form id="login" class="card">
+        <h2>Ulaz za organizatore</h2>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="lozinka">Lozinka</label>
+        <input id="lozinka" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Uđi</button>
+      </form>
+    </div>
+    <div id="panel" hidden>
+      <p class="muted center"><span id="ko"></span> · <button id="odjava" class="link">odjavi se</button></p>
+      <div id="runde" class="tabs"></div>
+      <p id="status" class="center"></p>
+      <p class="center">
+        <button id="zavrsi" class="btn" hidden></button>
+        <button id="otkljucaj" class="btn ghost" hidden>Otključaj rundu za izmene</button>
+      </p>
+      <input id="pretraga" type="search" placeholder="🔎 Pronađi tim po imenu…" aria-label="Pronađi tim">
+      <div id="kartice" class="grid"></div>
+    </div>
+  </main>
+  <script type="module" src="js/organizator.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { db, collection, onSnapshot } from "./db.js";
-import { RUNDE, el, greska } from "./common.js";
+import { RUNDE, NAZIVI, el, greska } from "./common.js";
 import { konfete } from "./effects.js";
 
 const $ = (s) => document.querySelector(s);
@@ -44,7 +44,7 @@ function crtaj() {
   const sve = RUNDE.every((r) => rezultati["r" + r]);
   $("#naslov").textContent = prikaz === "ukupno"
     ? (sve ? "Konačan poredak 🏆" : "Trenutni poredak")
-    : `Rezultati: runda ${prikaz.slice(1)}`;
+    : `Runda ${prikaz.slice(1)}: ${NAZIVI[prikaz.slice(1) - 1]}`;
   $("#cekanje").hidden = lista.length > 0;
 
   const podium = $("#podium");
@@ -83,3 +83,26 @@ onSnapshot(collection(db, "results"), (snap) => {
 $("#ceo").onclick = () => document.fullscreenElement
   ? document.exitFullscreen()
   : document.documentElement.requestFullscreen?.();
+
+// Nagrade (pojavljuju se kada ih organizator objavi)
+let prvoCitanje = true;
+onSnapshot(collection(db, "awards"), (snap) => {
+  const box = $("#nagrade");
+  const a = snap.docs[0]?.data();
+  box.hidden = !a;
+  box.replaceChildren();
+  if (a) {
+    const imena = (x) => x.timovi.map((t) => `${t.emoji} ${t.name}`).join(" & ") || "—";
+    const glavna = el("div", "card sampion");
+    glavna.append(el("h2", "", "👑 Ukupni pobednik: nagrada publike"), el("p", "ime", imena(a.publika)));
+    const mreza = el("div", "grid");
+    mreza.append(...a.stavke.map((s) => {
+      const k = el("div", "card");
+      k.append(el("h3", "", `${s.ikona} ${s.naziv}`), el("p", "ime", imena(s)));
+      return k;
+    }));
+    box.append(glavna, mreza);
+    if (!prvoCitanje) { konfete(450); scrollTo({ top: 0, behavior: "smooth" }); }
+  }
+  prvoCitanje = false;
+}, greska);

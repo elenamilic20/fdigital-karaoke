@@ -107,3 +107,17 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 @keyframes sweep { from { rotate: -22deg; } to { rotate: 22deg; } }
 @keyframes float { 10%,80% { opacity: .5; } to { translate: 0 -110vh; rotate: 40deg; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .notes { display: none; } }
+
+.runde-glas { display: grid; gap: 10px; max-width: 440px; margin: 0 auto; }
+.glas { color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-weight: 600; animation: up .4s ease both; }
+.glas.on { border-color: var(--pink); box-shadow: 0 0 20px var(--pink); opacity: 1; }
+.nagrade { margin-bottom: 18px; }
+.nagrade summary { cursor: pointer; font-weight: 800; }
+.nagrade p, .nagrade h3, .nagrade button, .nagrade hr { margin-top: 12px; }
+.nagrade hr { border-color: var(--line); }
+.izbor { display: block; margin-top: 10px; }
+select { display: block; width: 100%; font: inherit; color: var(--text); background: #1d0f3a; border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-top: 4px; }
+#nagrade { margin: 0 0 28px; }
+#nagrade .ime { font-size: 1.2rem; font-weight: 800; color: var(--gold); margin-top: 8px; overflow-wrap: anywhere; }
+.sampion { margin-bottom: 14px; border-color: var(--gold); box-shadow: 0 0 40px rgba(255,210,74,.4); }
+.sampion .ime { font: 400 2.2rem Righteous, cursive !important; }

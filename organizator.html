@@ -10,7 +10,7 @@
 </head>
 <body>
   <div class="lights" aria-hidden="true"><i></i><i></i></div>
-  <nav><a href="index.html">Prijava</a><a href="rang.html">Rang lista</a><a href="organizator.html" class=on>Organizatori</a></nav>
+  <nav><a href="index.html">Prijava</a><a href="glasanje.html">Glasaj</a><a href="rang.html">Rang lista</a><a href="organizator.html" class=on>Organizatori</a></nav>
   <main>
     <header>
       <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -28,7 +28,19 @@
     </div>
     <div id="panel" hidden>
       <p class="muted center"><span id="ko"></span> · <button id="odjava" class="link">odjavi se</button></p>
+      <details class="card nagrade">
+        <summary>🏅 Nagrade i glasanje publike</summary>
+        <p id="glasStatus"></p>
+        <button id="glasanjeDugme" class="btn small"></button>
+        <h3>Tvoj izbor za nagrade sudija</h3>
+        <div id="izbor"></div>
+        <button id="sacuvajIzbor" class="btn small">Sačuvaj izbor</button>
+        <hr>
+        <button id="objavi" class="btn">Objavi nagrade 🏆</button>
+        <button id="sakrij" class="btn ghost small" hidden>Sakrij nagrade</button>
+      </details>
       <div id="runde" class="tabs"></div>
+      <h2 id="nazivRunde" class="center"></h2>
       <p id="status" class="center"></p>
       <p class="center">
         <button id="zavrsi" class="btn" hidden></button>

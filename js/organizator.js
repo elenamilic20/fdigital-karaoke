@@ -2,8 +2,9 @@ import { app, db, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, se
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { KRITERIJUMI } from "./firebase-config.js";
-import { RUNDE, el, toast, greska } from "./common.js";
+import { RUNDE, NAZIVI, el, toast, greska } from "./common.js";
 import { konfete } from "./effects.js";
+import { pokreni, postaviTimove } from "./nagrade-admin.js";
 
 const auth = getAuth(app);
 const $ = (s) => document.querySelector(s);
@@ -27,7 +28,10 @@ $("#login").addEventListener("submit", async (e) => {
 });
 $("#odjava").onclick = () => signOut(auth);
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, (prijavljen) => {
+  // anonimni nalozi su glasači, ne organizatori
+  const user = prijavljen && !prijavljen.isAnonymous ? prijavljen : null;
+  pokreni(user);
   odjave.forEach((f) => f());
   odjave = [];
   ucitano = { teams: false, scores: false, results: false };
@@ -45,7 +49,7 @@ onAuthStateChanged(auth, (user) => {
     onSnapshot(collection(db, "teams"), (s) => {
       timovi = s.docs.map((d) => ({ id: d.id, ...d.data() }))
         .sort((a, b) => a.name.localeCompare(b.name, "sr"));
-      ucitano.teams = true; crtaj();
+      ucitano.teams = true; crtaj(); postaviTimove(timovi);
     }, nema),
     onSnapshot(collection(db, "scores"), (s) => {
       ocene = s.docs.map((d) => d.data());
@@ -70,7 +74,7 @@ function ocenaTima(teamId, r) {
 
 function crtaj() {
   if (!ucitano.teams || !ucitano.scores || !ucitano.results) return;
-  runda ??= RUNDE.find((r) => !rezultati["r" + r]) ?? 3;
+  runda ??= RUNDE.find((r) => !rezultati["r" + r]) ?? RUNDE.at(-1);
   const zavrsena = !!rezultati["r" + runda];
 
   $("#runde").replaceChildren(...RUNDE.map((r) => {
@@ -86,6 +90,8 @@ function crtaj() {
   $("#zavrsi").hidden = zavrsena;
   $("#zavrsi").textContent = `Završi rundu ${runda} i objavi rang`;
   $("#otkljucaj").hidden = !zavrsena;
+
+  $("#nazivRunde").textContent = NAZIVI[runda - 1];
 
   const trazi = $("#pretraga").value.trim().toLowerCase();
   const prikaz = timovi.filter((t) => t.name.toLowerCase().includes(trazi));

@@ -1,11 +1,11 @@
 export const RUNDE = [1, 2, 3, 4, 5, 6];
 export const NAZIVI = [
-  "Pesma koja nikako ne pripada ovoj situaciji",
+  "Komerc",
+  "Pesma koja ne pripada situaciji",
   "Pesma po porudžbini",
-  "Pogrešan žanr, prava pesma",
-  "Nastavi tamo gde smo stali",
-  "Konferencija za štampu",
-  "Pesma sa skrivenim zadatkom"
+  "Nastavi gde smo stali",
+  "Izvedi pesmu sa tajnim zadatkom",
+  "Narodnjaci / Seljana"
 ];
 
 // Pravi element; tekst se uvek ubacuje bezbedno (bez innerHTML)
